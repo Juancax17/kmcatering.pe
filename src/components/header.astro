@@ -1,0 +1,165 @@
+<header id="carta" class="flex flex-col w-full min-h-screen items-center p-5">
+
+    <!-- NAVBAR con hamburguesa para móvil -->
+    <div class="flex w-full justify-between mb-10 ">
+        <div class=" relative flex flex-row justify-between lg:justify-center w-full lg:w-auto lg:gap-20 items-center text-white border-b-2 border-t-2 border-white/30 p-5">
+            
+            <p class="flex flex-row text-2xl lg:text-3xl text-center font-bold">
+                TU RESTAURANTE
+            </p>
+               
+           
+
+            <!-- Botón hamburguesa solo en móvil -->
+            <button id="menu-toggle" class="lg:hidden text-white text-2xl ">☰</button>
+
+            <!-- Links: ocultos en móvil, visibles en desktop -->
+            <nav id="nav-links" class="hidden lg:flex flex-col lg:flex-row gap-4 lg:gap-20 absolute lg:static top-full left-0 w-full lg:w-auto bg-black/80 lg:bg-transparent p-4 lg:p-0 z-50">
+                <a class="hover:scale-110 transition" href="#">Inicio</a>
+                <a class="hover:scale-110 transition" href="#carta">Carta</a>
+                <a class="hover:scale-110 transition" href="#conocenos">Nosotros</a>
+                <a class="hover:scale-110 transition" href="#footer">Contacto</a>
+            </nav>
+             
+        </div>
+
+         <img 
+                src="imagenes/milogo.png" 
+                alt="Logo restaurante"
+                class="h-20 w-auto "
+            >
+    </div>
+
+    <!-- CARTA -->
+    <div class="w-full max-w-md border bg-white/5 backdrop-blur-md border-white/20 rounded-2xl shadow-lg p-8 flex flex-col gap-6 text-white">
+
+        <h1 class="text-3xl font-bold text-center text-amber-400">
+            Nuestra Carta
+        </h1>
+
+        <!-- Botones con estado activo -->
+        <div class="flex flex-row items-center w-full rounded-xl overflow-hidden border border-white/20">
+            <button id="btnMenu" class="tab-btn w-1/3 py-2 border-r border-white/20 bg-amber-400/20 text-amber-300 font-semibold transition">
+                Entradas
+            </button>
+            <button id="btnPrincipal" class="tab-btn w-1/3 py-2 border-r border-white/20 hover:bg-white/10 transition">
+                Platos
+            </button>
+            <button id="btnBebidas" class="tab-btn w-1/3 py-2 hover:bg-white/10 transition">
+                Bebidas
+            </button>
+        </div>
+
+        <!-- Sección Entradas -->
+        <section id="menu" class="flex flex-col gap-4">
+            <h2 class="text-xl font-semibold border-b border-white/20 pb-2">Entradas</h2>
+            <div class="flex justify-between"><p>Causa Limeña</p><span class="text-amber-300">S/ 18</span></div>
+            <div class="flex justify-between"><p>Tequeños de Queso</p><span class="text-amber-300">S/ 16</span></div>
+            <div class="flex justify-between"><p>Papa a la Huancaína</p><span class="text-amber-300">S/ 14</span></div>
+            <div class="flex justify-between"><p>Ceviche de Entrada</p><span class="text-amber-300">S/ 22</span></div>
+        </section>
+
+        <!-- Sección Platos -->
+        <section id="especialidad" class="hidden flex-col gap-4">
+            <h2 class="text-xl font-semibold border-b border-white/20 pb-2">Platos Principales</h2>
+            <div class="flex justify-between"><p>Lomo Saltado</p><span class="text-amber-300">S/ 32</span></div>
+            <div class="flex justify-between"><p>Arroz con Mariscos</p><span class="text-amber-300">S/ 38</span></div>
+            <div class="flex justify-between"><p>Parrilla Especial</p><span class="text-amber-300">S/ 45</span></div>
+            <div class="flex justify-between"><p>Ají de Gallina</p><span class="text-amber-300">S/ 28</span></div>
+        </section>
+
+        <!-- Sección Bebidas -->
+        <section id="bebidas" class="hidden flex-col gap-4">
+            <h2 class="text-xl font-semibold border-b border-white/20 pb-2">Bebidas</h2>
+            <div class="flex justify-between"><p>Limonada Frozen</p><span class="text-amber-300">S/ 12</span></div>
+            <div class="flex justify-between"><p>Chicha Morada</p><span class="text-amber-300">S/ 10</span></div>
+            <div class="flex justify-between"><p>Maracuyá Sour</p><span class="text-amber-300">S/ 15</span></div>
+            <div class="flex justify-between"><p>Agua Mineral</p><span class="text-amber-300">S/ 6</span></div>
+        </section>
+
+    </div>
+</header>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const entrada = document.querySelector("#menu");
+        const principales = document.querySelector("#especialidad");
+        const bebidas = document.querySelector("#bebidas");
+
+        const btnEntradas = document.querySelector("#btnMenu");
+        const btnPrincipales = document.querySelector("#btnPrincipal");
+        const btnBebidas = document.querySelector("#btnBebidas");
+
+        const toggle = document.querySelector("#menu-toggle")
+        const navLinks = document.querySelector("#nav-links")
+        toggle?.addEventListener("click", () => {
+            navLinks?.classList.toggle("hidden")
+        })
+
+        function ocultarSobreadobtn() {
+
+            btnEntradas?.classList.remove(
+                "bg-amber-400/20",
+                "text-amber-300",
+                "font-semibold"
+            );
+
+            btnPrincipales?.classList.remove(
+                "bg-amber-400/20",
+                "text-amber-300",
+                "font-semibold"
+            );
+
+            btnBebidas?.classList.remove(
+                "bg-amber-400/20",
+                "text-amber-300",
+                "font-semibold"
+            );
+
+        }
+
+        function ocultarCarta(){
+            entrada?.classList.add("hidden");
+           
+            principales?.classList.add("hidden");
+      
+            bebidas?.classList.add("hidden");
+            
+        }
+
+        btnEntradas?.addEventListener("click", () => {
+            ocultarCarta();
+            ocultarSobreadobtn();
+            entrada?.classList.remove("hidden");
+            btnEntradas?.classList.add(
+                "bg-amber-400/20",
+                "text-amber-300",
+                "font-semibold"
+            );
+        })
+
+        btnPrincipales?.addEventListener("click", () => {
+            ocultarCarta();
+            ocultarSobreadobtn();
+            principales?.classList.remove("hidden");
+            btnPrincipales?.classList.add(
+                "bg-amber-400/20",
+                "text-amber-300",
+                "font-semibold"
+            );
+            
+        })
+
+        btnBebidas?.addEventListener("click", () => {
+            ocultarCarta();
+            ocultarSobreadobtn();
+            bebidas?.classList.remove("hidden")
+            btnBebidas?.classList.add(
+                "bg-amber-400/20",
+                "text-amber-300",
+                "font-semibold"
+            );
+           
+        })
+    })
+</script>
