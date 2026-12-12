@@ -1,165 +1,230 @@
-<header id="carta" class="flex flex-col w-full min-h-screen items-center p-5">
+---
+// Edita aquí platos, acompañantes y bebidas
+const telefono = '51990708438';
+const wa = `https://wa.me/${telefono}?text=${encodeURIComponent('Hola, quisiera cotizar bebidas para mi evento con KM Catering.')}`;
 
-    <!-- NAVBAR con hamburguesa para móvil -->
-    <div class="flex w-full justify-between mb-10 ">
-        <div class=" relative flex flex-row justify-between lg:justify-center w-full lg:w-auto lg:gap-20 items-center text-white border-b-2 border-t-2 border-white/30 p-5">
-            
-            <p class="flex flex-row text-2xl lg:text-3xl text-center font-bold">
-                TU RESTAURANTE
-            </p>
-               
-           
+const platos = [
+  { nombre: 'Pollo al horno', precio: 16 },
+  { nombre: 'Pollo en salsa blanca', precio: 16 },
+  { nombre: 'Pollo a la primavera', precio: 16 },
+  { nombre: 'Cerdo oriental', precio: 17 },
+  { nombre: 'Asado de cerdo', precio: 17 },
+  { nombre: 'Seco de cabrito', precio: 18 },
+  { nombre: 'Asado de res', precio: 19 },
+];
 
-            <!-- Botón hamburguesa solo en móvil -->
-            <button id="menu-toggle" class="lg:hidden text-white text-2xl ">☰</button>
+const acompanantes = [
+  'Arroz blanco', 'Arroz relleno', 'Arroz árabe', 'Arroz alverjado', 'Puré de papa',
+  'Ensalada blanca', 'Ensalada rusa', 'Ensalada de vegetales', 'Salteados',
+];
 
-            <!-- Links: ocultos en móvil, visibles en desktop -->
-            <nav id="nav-links" class="hidden lg:flex flex-col lg:flex-row gap-4 lg:gap-20 absolute lg:static top-full left-0 w-full lg:w-auto bg-black/80 lg:bg-transparent p-4 lg:p-0 z-50">
-                <a class="hover:scale-110 transition" href="#">Inicio</a>
-                <a class="hover:scale-110 transition" href="#carta">Carta</a>
-                <a class="hover:scale-110 transition" href="#conocenos">Nosotros</a>
-                <a class="hover:scale-110 transition" href="#footer">Contacto</a>
-            </nav>
-             
-        </div>
+// El color es solo un detalle visual junto al nombre
+const bebidas = [
+  { nombre: 'Pisco sour', color: 'bg-yellow-100', cortesia: true },
+  { nombre: 'Chicha morada', color: 'bg-purple-800' },
+  { nombre: 'Maracuyá', color: 'bg-yellow-400' },
+  { nombre: 'Jamaica', color: 'bg-red-700' },
+  { nombre: 'Cebada', color: 'bg-amber-200' },
+];
 
-         <img 
-                src="imagenes/milogo.png" 
-                alt="Logo restaurante"
-                class="h-20 w-auto "
-            >
+// Servicios adicionales (con costo extra)
+const adicionales = [
+  { nombre: 'Personal de atención', detalle: 'Atención y servicio durante tu evento' },
+  { nombre: 'DJ en vivo', detalle: 'Música para animar tu celebración' },
+];
+const waAd = `https://wa.me/${telefono}?text=${encodeURIComponent('Hola, quisiera cotizar servicios adicionales (personal de atención / DJ en vivo) para mi evento con KM Catering.')}`;
+---
+
+<!-- Capa oscura sobre la foto de fondo (ajusta from-/via-/to- para más o menos oscuridad) -->
+<div class="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-black/25 via-black/25 to-black/50" aria-hidden="true"></div>
+
+<header class="relative z-20 w-full px-5 pt-5">
+  <!-- NAVBAR con hamburguesa para móvil -->
+  <div class="mx-auto flex w-full max-w-5xl items-center justify-between gap-4">
+    <div
+      class="relative flex w-full items-center justify-between rounded-2xl border border-white/10 bg-black/55 px-5 py-4 text-[#f3ecdc] backdrop-blur-md lg:w-auto lg:justify-center lg:gap-16"
+    >
+      <a href="#" class="font-serif text-2xl font-bold tracking-widest lg:text-3xl">KM CATERING</a>
+
+      <button
+        id="menu-toggle"
+        type="button"
+        class="grid h-10 w-10 place-items-center rounded-lg border border-white/20 text-xl transition hover:bg-white/10 lg:hidden"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >☰</button>
+
+      <nav
+        id="nav-links"
+        class="absolute left-0 top-full z-50 mt-2 hidden w-full flex-col overflow-hidden rounded-xl border border-white/10 bg-black/90 backdrop-blur lg:static lg:mt-0 lg:flex lg:w-auto lg:flex-row lg:gap-12 lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent lg:backdrop-blur-none"
+      >
+        <a class="px-5 py-3 transition text-[#f3ecdc]/90 hover:text-[#e2c386] lg:p-0" href="#">Inicio</a>
+        <a class="px-5 py-3 transition text-[#f3ecdc]/90 hover:text-[#e2c386] lg:p-0" href="#carta">Carta</a>
+        <a class="px-5 py-3 transition text-[#f3ecdc]/90 hover:text-[#e2c386] lg:p-0" href="#conocenos">Nosotros</a>
+        <a class="px-5 py-3 transition text-[#f3ecdc]/90 hover:text-[#e2c386] lg:p-0" href="#footer">Contacto</a>
+      </nav>
     </div>
 
-    <!-- CARTA -->
-    <div class="w-full max-w-md border bg-white/5 backdrop-blur-md border-white/20 rounded-2xl shadow-lg p-8 flex flex-col gap-6 text-white">
-
-        <h1 class="text-3xl font-bold text-center text-amber-400">
-            Nuestra Carta
-        </h1>
-
-        <!-- Botones con estado activo -->
-        <div class="flex flex-row items-center w-full rounded-xl overflow-hidden border border-white/20">
-            <button id="btnMenu" class="tab-btn w-1/3 py-2 border-r border-white/20 bg-amber-400/20 text-amber-300 font-semibold transition">
-                Entradas
-            </button>
-            <button id="btnPrincipal" class="tab-btn w-1/3 py-2 border-r border-white/20 hover:bg-white/10 transition">
-                Platos
-            </button>
-            <button id="btnBebidas" class="tab-btn w-1/3 py-2 hover:bg-white/10 transition">
-                Bebidas
-            </button>
-        </div>
-
-        <!-- Sección Entradas -->
-        <section id="menu" class="flex flex-col gap-4">
-            <h2 class="text-xl font-semibold border-b border-white/20 pb-2">Entradas</h2>
-            <div class="flex justify-between"><p>Causa Limeña</p><span class="text-amber-300">S/ 18</span></div>
-            <div class="flex justify-between"><p>Tequeños de Queso</p><span class="text-amber-300">S/ 16</span></div>
-            <div class="flex justify-between"><p>Papa a la Huancaína</p><span class="text-amber-300">S/ 14</span></div>
-            <div class="flex justify-between"><p>Ceviche de Entrada</p><span class="text-amber-300">S/ 22</span></div>
-        </section>
-
-        <!-- Sección Platos -->
-        <section id="especialidad" class="hidden flex-col gap-4">
-            <h2 class="text-xl font-semibold border-b border-white/20 pb-2">Platos Principales</h2>
-            <div class="flex justify-between"><p>Lomo Saltado</p><span class="text-amber-300">S/ 32</span></div>
-            <div class="flex justify-between"><p>Arroz con Mariscos</p><span class="text-amber-300">S/ 38</span></div>
-            <div class="flex justify-between"><p>Parrilla Especial</p><span class="text-amber-300">S/ 45</span></div>
-            <div class="flex justify-between"><p>Ají de Gallina</p><span class="text-amber-300">S/ 28</span></div>
-        </section>
-
-        <!-- Sección Bebidas -->
-        <section id="bebidas" class="hidden flex-col gap-4">
-            <h2 class="text-xl font-semibold border-b border-white/20 pb-2">Bebidas</h2>
-            <div class="flex justify-between"><p>Limonada Frozen</p><span class="text-amber-300">S/ 12</span></div>
-            <div class="flex justify-between"><p>Chicha Morada</p><span class="text-amber-300">S/ 10</span></div>
-            <div class="flex justify-between"><p>Maracuyá Sour</p><span class="text-amber-300">S/ 15</span></div>
-            <div class="flex justify-between"><p>Agua Mineral</p><span class="text-amber-300">S/ 6</span></div>
-        </section>
-
-    </div>
+    <img
+      src="/imagenes/milogo.jpg"
+      alt="Logo KM Catering"
+      width="80"
+      height="80"
+      class="h-16 w-16 shrink-0 rounded-full object-cover ring-2 ring-[#d4af6a]/60 lg:h-20 lg:w-20"
+    />
+  </div>
 </header>
 
+<!-- CARTA: marco dorado doble, como el logo -->
+<section id="carta" class="relative z-10 flex w-full scroll-mt-6 justify-center px-5 py-10">
+  <div class="w-full max-w-lg rounded-3xl border border-[#d4af6a]/40 p-1.5">
+    <div
+      class="flex flex-col gap-6 rounded-[1.25rem] border border-[#d4af6a]/20 bg-[#14110d]/85 p-6 text-[#f3ecdc] shadow-2xl backdrop-blur-xl sm:p-8"
+    >
+      <!-- Título con adorno -->
+      <div class="text-center">
+        <p class="text-xs uppercase tracking-[0.35em] text-[#e2c386]/80">Catering &amp; Eventos</p>
+        <h1 class="mt-2 font-serif text-4xl font-semibold text-[#d4af6a] sm:text-5xl">Nuestra carta</h1>
+        <div class="mx-auto mt-4 flex max-w-xs items-center gap-3 text-[#d4af6a]/70" aria-hidden="true">
+          <span class="h-px flex-1 bg-gradient-to-r from-transparent to-[#d4af6a]/60"></span>
+          <span class="text-xs">◆</span>
+          <span class="h-px flex-1 bg-gradient-to-l from-transparent to-[#d4af6a]/60"></span>
+        </div>
+      </div>
+
+      <!-- Pestañas -->
+      <div role="tablist" class="flex w-full overflow-hidden rounded-full border border-white/20">
+        <button
+          id="tab-platos" type="button" role="tab" aria-controls="panel-platos" aria-selected="true"
+          class="flex-1 py-2.5 transition hover:bg-white/10 aria-selected:bg-[#d4af6a] aria-selected:font-semibold aria-selected:text-black aria-selected:hover:bg-[#d4af6a]"
+        >Platos</button>
+        <button
+          id="tab-bebidas" type="button" role="tab" aria-controls="panel-bebidas" aria-selected="false"
+          class="flex-1 py-2.5 transition hover:bg-white/10 aria-selected:bg-[#d4af6a] aria-selected:font-semibold aria-selected:text-black aria-selected:hover:bg-[#d4af6a]"
+        >Bebidas</button>
+        <button
+          id="tab-adicionales" type="button" role="tab" aria-controls="panel-adicionales" aria-selected="false"
+          class="flex-1 py-2.5 transition hover:bg-white/10 aria-selected:bg-[#d4af6a] aria-selected:font-semibold aria-selected:text-black aria-selected:hover:bg-[#d4af6a]"
+        >Adicionales</button>
+      </div>
+
+      <!-- PLATOS -->
+      <div id="panel-platos" role="tabpanel" aria-labelledby="tab-platos" class="flex flex-col gap-6">
+        <ul class="flex flex-col">
+          {
+            platos.map((p) => (
+              <li class="flex items-baseline gap-3 rounded-lg border-b border-white/10 px-2 py-3 transition last:border-0 hover:bg-white/5">
+                <span>{p.nombre}</span>
+                <span class="-translate-y-1 flex-1 border-b border-dotted border-white/40" />
+                <span class="font-serif text-2xl font-bold text-[#e2c386]">S/ {p.precio}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <!-- Acompañantes incluidos -->
+        <div class="rounded-2xl border border-[#d4af6a]/30 bg-[#d4af6a]/5 p-4">
+          <p class="font-serif text-lg font-semibold text-[#e2c386]">Acompañantes incluidos</p>
+          <p class="mb-3 text-sm text-white/70">Sin costo adicional: ya están en el precio del plato.</p>
+          <ul class="flex flex-wrap gap-2">
+            {
+              acompanantes.map((a) => (
+                <li class="rounded-full border border-[#d4af6a]/30 bg-[#d4af6a]/10 px-3 py-1 text-sm">{a}</li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <!-- Cortesía -->
+        <div class="flex items-center gap-3 rounded-2xl border border-[#d4af6a]/40 bg-[#d4af6a]/10 px-4 py-3">
+          <span class="text-xs text-[#d4af6a]" aria-hidden="true">◆</span>
+          <p>
+            <span class="font-serif text-lg font-semibold text-[#e2c386]">Pisco sour de cortesía</span><br />
+            <span class="text-sm text-white/70">Al contratar nuestro servicio.</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- BEBIDAS -->
+      <div id="panel-bebidas" role="tabpanel" aria-labelledby="tab-bebidas" class="hidden flex-col gap-5">
+        <ul class="flex flex-col">
+          {
+            bebidas.map((b) => (
+              <li class="flex items-center gap-3 border-b border-white/10 px-2 py-3 last:border-0">
+                
+                <span class="font-serif text-xl">{b.nombre}</span>
+                {b.cortesia && (
+                  <span class="ml-auto rounded-full border border-[#d4af6a]/50 bg-[#d4af6a]/10 px-3 py-0.5 text-xs uppercase tracking-wider text-[#e2c386]">Cortesía</span>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="rounded-2xl border border-[#d4af6a]/30 bg-[#d4af6a]/5 p-4 text-center">
+          <p class="text-sm text-white/80">
+            El pisco sour es cortesía. Las demás bebidas tienen un costo adicional que depende de la cantidad de personas.
+          </p>
+          <a
+            href={wa} target="_blank" rel="noopener"
+            class="mt-3 inline-block rounded-full bg-[#d4af6a] px-5 py-2 text-sm font-semibold text-black transition hover:bg-[#e2c386]"
+          >Cotizar bebidas por WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- ADICIONALES -->
+      <div id="panel-adicionales" role="tabpanel" aria-labelledby="tab-adicionales" class="hidden flex-col gap-5">
+        <ul class="flex flex-col">
+          {
+            adicionales.map((a) => (
+              <li class="flex items-start gap-3 border-b border-white/10 px-2 py-4 last:border-0">
+                <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#d4af6a]" />
+                <div>
+                  <p class="font-serif text-xl">{a.nombre}</p>
+                  <p class="text-sm text-white/60">{a.detalle}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="rounded-2xl border border-[#d4af6a]/30 bg-[#d4af6a]/5 p-4 text-center">
+          <p class="text-sm text-white/80">
+            Son servicios adicionales con costo extra. El precio depende de tu evento.
+          </p>
+          <a
+            href={waAd} target="_blank" rel="noopener"
+            class="mt-3 inline-block rounded-full bg-[#d4af6a] px-5 py-2 text-sm font-semibold text-black transition hover:bg-[#e2c386]"
+          >Cotizar por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <script>
-    document.addEventListener("DOMContentLoaded", () => {
-        const entrada = document.querySelector("#menu");
-        const principales = document.querySelector("#especialidad");
-        const bebidas = document.querySelector("#bebidas");
+  // Pestañas de la carta
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => {
+        const activa = t === tab;
+        t.setAttribute('aria-selected', String(activa));
+        const panel = document.getElementById(t.getAttribute('aria-controls')!);
+        panel?.classList.toggle('hidden', !activa);
+        panel?.classList.toggle('flex', activa);
+      });
+    });
+  });
 
-        const btnEntradas = document.querySelector("#btnMenu");
-        const btnPrincipales = document.querySelector("#btnPrincipal");
-        const btnBebidas = document.querySelector("#btnBebidas");
-
-        const toggle = document.querySelector("#menu-toggle")
-        const navLinks = document.querySelector("#nav-links")
-        toggle?.addEventListener("click", () => {
-            navLinks?.classList.toggle("hidden")
-        })
-
-        function ocultarSobreadobtn() {
-
-            btnEntradas?.classList.remove(
-                "bg-amber-400/20",
-                "text-amber-300",
-                "font-semibold"
-            );
-
-            btnPrincipales?.classList.remove(
-                "bg-amber-400/20",
-                "text-amber-300",
-                "font-semibold"
-            );
-
-            btnBebidas?.classList.remove(
-                "bg-amber-400/20",
-                "text-amber-300",
-                "font-semibold"
-            );
-
-        }
-
-        function ocultarCarta(){
-            entrada?.classList.add("hidden");
-           
-            principales?.classList.add("hidden");
-      
-            bebidas?.classList.add("hidden");
-            
-        }
-
-        btnEntradas?.addEventListener("click", () => {
-            ocultarCarta();
-            ocultarSobreadobtn();
-            entrada?.classList.remove("hidden");
-            btnEntradas?.classList.add(
-                "bg-amber-400/20",
-                "text-amber-300",
-                "font-semibold"
-            );
-        })
-
-        btnPrincipales?.addEventListener("click", () => {
-            ocultarCarta();
-            ocultarSobreadobtn();
-            principales?.classList.remove("hidden");
-            btnPrincipales?.classList.add(
-                "bg-amber-400/20",
-                "text-amber-300",
-                "font-semibold"
-            );
-            
-        })
-
-        btnBebidas?.addEventListener("click", () => {
-            ocultarCarta();
-            ocultarSobreadobtn();
-            bebidas?.classList.remove("hidden")
-            btnBebidas?.classList.add(
-                "bg-amber-400/20",
-                "text-amber-300",
-                "font-semibold"
-            );
-           
-        })
-    })
+  // Menú móvil
+  const toggle = document.getElementById('menu-toggle');
+  const navLinks = document.getElementById('nav-links');
+  const setMenu = (abierto: boolean) => {
+    navLinks?.classList.toggle('hidden', !abierto);
+    toggle?.setAttribute('aria-expanded', String(abierto));
+  };
+  toggle?.addEventListener('click', () => setMenu(navLinks?.classList.contains('hidden') ?? false));
+  navLinks?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 </script>

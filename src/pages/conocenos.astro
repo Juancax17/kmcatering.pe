@@ -1,53 +1,192 @@
-<section id="conocenos" class="flex flex-col lg:flex-row w-full pr-6 lg:pr-10 py-20 gap-10 bg-gray-50 ">
+---
+// Edita aquí los textos
+const intro =
+  'En KM Catering & Eventos preparamos entradas, platos de fondo y bebidas para que tu celebración sea una experiencia cuidada de principio a fin. Nos encargamos del servicio para que tú solo disfrutes con tus invitados.';
+const cocina =
+  'Cocinamos con atención al detalle y cuidamos la presentación de cada plato. Cada evento es distinto, por eso adaptamos el menú a lo que necesitas.';
 
-    <!-- Imágenes -->
-    <div class="relative w-full lg:w-5/8 h-[600px] sm:h-[680px] lg:h-[880px] ">
+const telefono = '51990708438';
+const wa = (text) => `https://wa.me/${telefono}?text=${encodeURIComponent(text)}`;
 
-        
-        <img 
-            class="absolute object-cover shadow-2xl 
-                   w-[65%] h-[55%] left-0 top-0
-                   lg:w-120 lg:h-70"
-            src="imagenes/sobremi1.jpg" 
-            alt="Restaurante"
-        >
+// ===== IMÁGENES: escribe la ruta cuando las tengas (ej. '/imagenes/cortesia.jpg').
+// Mientras estén vacías se muestra un recuadro de ayuda.
+const imgCortesia = '/imagenes/piscosour.jpg';
 
-        
-        <img class="absolute 
-                    w-[40%] h-[40%] left-0 bottom-0
-                    lg:w-100 lg:h-100 lg:top-90 lg:bottom-auto transform scale-x-[-1]" src="imagenes/rasgado.jpg"
-                    >
+const cortesias = [
+  { titulo: 'Pisco sour de cortesía', texto: 'Al contratar nuestro servicio, brindamos con un pisco sour.' },
+  // { titulo: '...', texto: '...' },
+];
 
-       
-        <img 
-            class="absolute object-cover rounded-2xl shadow-2xl 
-                   w-[60%] h-[55%] right-0 bottom-0
-                   lg:w-120 lg:h-auto lg:left-70 lg:top-50 lg:right-auto lg:bottom-auto"
-            src="imagenes/sobremi4.jpg" 
-            alt="Cocina"
-        >
+const adicionales = [
+  { titulo: 'Personal de atención', texto: 'Atención y servicio professional durante tu evento.', img: '/imagenes/personal.jpeg' },
+  { titulo: 'DJ en vivo', texto: 'La mejor música para animar tu celebración.', img: '' },
+];
+---
 
+<section id="conocenos" class="flex w-full scroll-mt-6 flex-col gap-10 overflow-hidden bg-gray-50 py-20 pr-6 lg:flex-row lg:pr-10">
+
+  <!--
+    Collage. En móvil usa los mismos porcentajes de antes.
+    En pantalla grande conserva los tamaños originales (diseño de 760 px de ancho):
+    si la columna es más angosta, todo se reduce en proporción (unidades cqw),
+    así las imágenes nunca se encimen ni se salgan.
+  -->
+  <div class="@container w-full lg:w-[58%] lg:max-w-[760px] lg:shrink-0">
+    <div class="relative h-[600px] w-full sm:h-[680px] lg:aspect-[760/880] lg:h-auto">
+
+      <img
+        class="absolute left-0 top-0 h-[55%] w-[65%] object-cover shadow-2xl
+               lg:h-[36.84cqw] lg:w-[63.16cqw]"
+        src="/imagenes/sobremi1.jpg"
+        alt="Servicio de KM Catering & Eventos"
+        loading="lazy"
+      />
+
+      <img
+        class="pointer-events-none absolute bottom-0 left-0 h-[40%] w-[40%] scale-x-[-1] transform object-cover
+               lg:bottom-auto lg:top-[47.37cqw] lg:h-[52.63cqw] lg:w-[52.63cqw]"
+        src="/imagenes/rasgado.jpg"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+      />
+
+      <img
+        class="absolute bottom-0 right-0 h-[55%] w-[60%] rounded-2xl object-cover shadow-2xl
+               lg:bottom-auto lg:left-[36.84cqw] lg:right-auto lg:top-[26.32cqw] lg:h-auto lg:w-[63.16cqw]"
+        src="/imagenes/sobremi4.jpg"
+        alt="Cocina de KM Catering & Eventos"
+        loading="lazy"
+      />
+
+    </div>
+  </div>
+
+  <!-- Texto -->
+  <div class="w-full py-0 pl-6 lg:flex-1 lg:py-20 lg:pl-0">
+    <p class="text-xs uppercase tracking-[0.35em] text-[#8a6a2c]">Catering &amp; Eventos</p>
+    <h2 class="mt-3 font-serif text-4xl font-semibold text-[#8a6a2c] lg:text-6xl">Sobre nosotros</h2>
+
+    <div class="mt-5 flex max-w-xs items-center gap-3 text-[#8a6a2c]/70 lg:ml-10" aria-hidden="true">
+      <span class="h-px flex-1 bg-gradient-to-r from-[#8a6a2c]/60 to-transparent"></span>
+      <span class="text-xs">◆</span>
+    </div>
+
+    <p class="max-w-prose pt-8 text-justify text-sm leading-relaxed text-neutral-700 lg:pl-10 lg:pt-10 lg:text-base">
+      {intro}
+    </p>
+
+    <h3 class="pt-10 font-serif text-xl font-semibold text-neutral-900 lg:pl-10 lg:pt-16 lg:text-2xl">
+      Nuestra cocina
+    </h3>
+
+    <p class="max-w-prose pt-4 text-justify text-sm leading-relaxed text-neutral-700 lg:pl-10 lg:text-base">
+      {cocina}
+    </p>
+
+    <a
+      href="#carta"
+      class="mt-10 inline-block rounded-full border border-[#8a6a2c] px-6 py-2.5 text-sm text-[#8a6a2c] transition hover:bg-[#8a6a2c] hover:text-white lg:ml-10"
+    >
+      Ver la carta
+    </a>
+  </div>
+</section>
+
+
+<!-- ============ CORTESÍAS (fondo oscuro) ============ -->
+<section id="cortesias" class="scroll-mt-6 bg-[#100e0b] px-6 py-20 text-[#f3ecdc] lg:px-10 lg:py-28">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
+
+    <!-- Imagen (a la derecha en pantalla grande) -->
+    <div class="relative mx-auto w-full max-w-md lg:order-2 lg:max-w-none">
+      <div class="absolute -right-3 -top-3 h-full w-full rounded-2xl border border-[#d4af6a]/40" aria-hidden="true"></div>
+      {
+        imgCortesia ? (
+          <img src={imgCortesia} alt="Pisco sour de cortesía" loading="lazy" class="relative aspect-[4/5] w-full rounded-2xl object-cover shadow-2xl" />
+        ) : (
+          <div class="relative grid aspect-[4/5] w-full place-items-center rounded-2xl border-2 border-dashed border-[#d4af6a]/40 bg-white/5 p-6 text-center text-sm text-white/50">
+            Imagen de cortesías<br />(vertical 4:5)
+          </div>
+        )
+      }
     </div>
 
     <!-- Texto -->
-    <div class="w-full lg:w-4/8 py-0 lg:py-20 text-white">
+    <div>
+      <p class="text-xs uppercase tracking-[0.35em] text-[#d4af6a]/80">Un detalle de nuestra parte</p>
+      <h2 class="mt-3 font-serif text-4xl font-semibold text-[#d4af6a] sm:text-5xl lg:text-6xl">Cortesías</h2>
 
-        <h1 class="text-4xl lg:text-7xl font-bold text-amber-400">
-            Sobre Nosotros
-        </h1>
+      <div class="mt-5 flex max-w-xs items-center gap-3 text-[#d4af6a]/70" aria-hidden="true">
+        <span class="h-px flex-1 bg-gradient-to-r from-[#d4af6a]/60 to-transparent"></span>
+        <span class="text-xs">◆</span>
+      </div>
 
-        <p class="text-black leading-relaxed pt-8 lg:pt-10 text-justify text-sm lg:text-base lg:pl-10">
-            Lorem Ipsum es simplemente texto de relleno de la industria de la impresión y la composición tipográfica. Ha sido el texto de relleno estándar de la industria desde el siglo XVI, cuando un impresor desconocido tomó una plancha de caracteres y los mezcló para crear un libro de muestras tipográficas.
-        </p>
+      <ul class="mt-8 flex flex-col gap-6">
+        {
+          cortesias.map((c) => (
+            <li class="flex gap-4">
+              <span class="mt-2 text-xs text-[#d4af6a]" aria-hidden="true">◆</span>
+              <div>
+                <h3 class="font-serif text-2xl font-semibold text-[#e2c386]">{c.titulo}</h3>
+                <p class="mt-1 max-w-prose text-base leading-relaxed text-[#f3ecdc]/75">{c.texto}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
 
-        <h2 class="text-black pt-10 lg:pt-20 text-xl lg:text-2xl font-bold lg:pl-10">
-            Nuestra Cocina
-        </h2>
+      <a
+        href={wa('Hola, quisiera cotizar un servicio de catering con KM Catering & Eventos.')}
+        target="_blank" rel="noopener"
+        class="mt-10 inline-block rounded-full bg-[#d4af6a] px-6 py-2.5 text-sm font-semibold text-black transition hover:bg-[#e2c386]"
+      >Quiero cotizar</a>
+    </div>
+  </div>
+</section>
 
-        <p class="text-black pt-5 text-justify text-sm lg:text-base lg:pl-10">
-            Es un hecho bien conocido que el contenido legible de una página distrae al lector al observar su diseño. La ventaja de usar Lorem Ipsum radica en su distribución de letras más o menos uniforme.
-        </p>
+<!-- ============ ADICIONALES (fondo claro) ============ -->
+<section id="adicionales" class="scroll-mt-6 bg-gray-50 px-6 py-20 lg:px-10 lg:py-28">
+  <div class="mx-auto max-w-6xl">
 
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-xs uppercase tracking-[0.35em] text-[#8a6a2c]">Complementa tu evento</p>
+      <h2 class="mt-3 font-serif text-4xl font-semibold text-[#8a6a2c] sm:text-5xl lg:text-6xl">Servicios adicionales</h2>
+      <div class="mx-auto mt-5 flex max-w-[12rem] items-center gap-3 text-[#8a6a2c]/70" aria-hidden="true">
+        <span class="h-px flex-1 bg-gradient-to-r from-transparent to-[#8a6a2c]/60"></span>
+        <span class="text-xs">◆</span>
+        <span class="h-px flex-1 bg-gradient-to-l from-transparent to-[#8a6a2c]/60"></span>
+      </div>
+      <p class="mt-6 text-base leading-relaxed text-neutral-700">
+        Servicios con costo extra. El precio depende de tu evento.
+      </p>
     </div>
 
+    <div class="mt-12 grid gap-8 md:grid-cols-2">
+      {
+        adicionales.map((a) => (
+          <article class="overflow-hidden rounded-2xl border border-[#8a6a2c]/20 bg-white shadow-lg">
+            {
+              a.img ? (
+                <img src={a.img} alt={a.titulo} loading="lazy" class="aspect-[4/3] w-full object-cover" />
+              ) : (
+                <div class="grid aspect-[4/3] w-full place-items-center border-b-2 border-dashed border-[#8a6a2c]/30 bg-gray-100 p-6 text-center text-sm text-neutral-500">
+                  Imagen de {a.titulo}<br />(horizontal 4:3)
+                </div>
+              )
+            }
+            <div class="p-6">
+              <h3 class="font-serif text-2xl font-semibold text-neutral-900">{a.titulo}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-neutral-700 lg:text-base">{a.texto}</p>
+              <a
+                href={wa(`Hola, quisiera cotizar ${a.titulo} para mi evento con KM Catering.`)}
+                target="_blank" rel="noopener"
+                class="mt-5 inline-block rounded-full border border-[#8a6a2c] px-5 py-2 text-sm text-[#8a6a2c] transition hover:bg-[#8a6a2c] hover:text-white"
+              >Cotizar por WhatsApp</a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
 </section>
